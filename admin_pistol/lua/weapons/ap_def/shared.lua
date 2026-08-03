@@ -66,13 +66,6 @@ function SWEP:PrimaryAttack()
     bullet.TracerName = ""
     bullet.Force = 10
     bullet.Damage = self.Primary.Damage
-    bullet.Callback = function(attacker, tr, dmginfo)
-        if tr.Entity == owner then
-            dmginfo:SetDamage(0)
-            return
-        end
-        dmginfo:SetDamage(self.Primary.Damage)
-    end
 
     owner:FireBullets(bullet)
     self:EmitSound(self.Primary.Sound, 70, 90)
@@ -110,10 +103,3 @@ end
 function SWEP:Deploy()
     return true
 end
-
-hook.Add("EntityTakeDamage", "AdminPistolNoSelfExplosion", function(target, dmginfo)
-    if target == dmginfo:GetAttacker() and dmginfo:GetInflictor():GetClass() == "env_explosion" then
-        dmginfo:SetDamage(0)
-        return true
-    end
-end)
